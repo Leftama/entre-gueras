@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Mundo Entre Guerras 1919–1938</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sepia: #c8a96e;
+    --dark-brown: #1a1008;
+    --mid-brown: #3d2b1a;
+    --cream: #f5ead6;
+    --rust: #8b2500;
+    --gold: #d4a017;
+    --ash: #6b6054;
+    --ink: #0d0a07;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0a07;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem;
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .poster {
+    width: 800px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,0,0,0.9);
+  }
+
+  /* Grain texture overlay */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 10;
+    mix-blend-mode: multiply;
+  }
+
+  /* Aged paper stains */
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 120px 80px at 15% 20%, rgba(139,95,40,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 200px 150px at 85% 75%, rgba(100,60,20,0.1) 0%, transparent 70%),
+      radial-gradient(ellipse 80px 120px at 50% 50%, rgba(160,110,50,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  /* ── HEADER BAND ── */
+  .header-band {
+    background: var(--dark-brown);
+    padding: 0.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .header-band span {
+    color: var(--sepia);
+    font-family: 'Special Elite', cursive;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .header-band .year-range {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+  }
+
+  /* ── TITLE SECTION ── */
+  .title-section {
+    padding: 2.5rem 3rem 1.5rem;
+    background: var(--cream);
+    position: relative;
+    text-align: center;
+    border-bottom: 2px solid var(--mid-brown);
+  }
+
+  .eyebrow {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.72rem;
+    letter-spacing: 0.5em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 4.2rem;
+    line-height: 0.95;
+    color: var(--dark-brown);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .main-title em {
+    font-style: italic;
+    color: var(--rust);
+    display: block;
+    font-size: 5rem;
+  }
+
+  .subtitle {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ash);
+    margin-top: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Ornamental rule */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    justify-content: center;
+    margin: 1rem 0;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--sepia), transparent);
+    max-width: 180px;
+  }
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ── TIMELINE STRIP ── */
+  .timeline-strip {
+    background: var(--dark-brown);
+    padding: 0.6rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  .timeline-strip::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 3rem;
+    right: 3rem;
+    height: 1px;
+    background: var(--sepia);
+    opacity: 0.4;
+  }
+  .timeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .tnode-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--dark-brown);
+    box-shadow: 0 0 6px rgba(212,160,23,0.6);
+  }
+  .tnode-year {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .tnode-label {
+    font-size: 0.52rem;
+    color: var(--sepia);
+    letter-spacing: 0.05em;
+    text-align: center;
+    max-width: 70px;
+    line-height: 1.3;
+  }
+
+  /* ── MAIN BODY GRID ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  /* ── THEMATIC COLUMNS ── */
+  .column {
+    padding: 1.6rem 1.4rem;
+    border-right: 1px solid rgba(61,43,26,0.2);
+    position: relative;
+  }
+  .column:last-child { border-right: none; }
+
+  .col-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--sepia);
+  }
+  .col-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .col-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--dark-brown);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .col-body p {
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: var(--mid-brown);
+    margin-bottom: 0.8rem;
+  }
+
+  .fact-box {
+    background: var(--dark-brown);
+    border-left: 3px solid var(--gold);
+    padding: 0.6rem 0.7rem;
+    margin-top: 0.8rem;
+  }
+  .fact-box p {
+    color: var(--cream) !important;
+    font-size: 0.68rem !important;
+    font-style: italic;
+    margin-bottom: 0 !important;
+  }
+  .fact-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.58rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ── CENTRAL QUOTE BAND ── */
+  .quote-band {
+    background: var(--rust);
+    padding: 1.4rem 3rem;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+  }
+  .quote-band blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cream);
+    line-height: 1.5;
+    quotes: '\201C' '\201D';
+  }
+  .quote-band blockquote::before {
+    content: open-quote;
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 0;
+    vertical-align: -0.7rem;
+    margin-right: 0.2rem;
+    opacity: 0.7;
+  }
+  .quote-band cite {
+    display: block;
+    font-family: 'Special Elite', cursive;
+    font-style: normal;
+    font-size: 0.68rem;
+    color: var(--sepia);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+  }
+
+  /* ── LOWER SECTION: KEY FIGURES ── */
+  .figures-section {
+    padding: 1.6rem 3rem;
+    background: var(--cream);
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    color: var(--ash);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .figures-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.8rem;
+  }
+  .figure-card {
+    text-align: center;
+    padding: 0.8rem 0.4rem;
+    border: 1px solid rgba(61,43,26,0.2);
+    background: rgba(200,169,110,0.08);
+    position: relative;
+  }
+  .figure-initial {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--dark-brown);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+    border: 2px solid var(--sepia);
+  }
+  .figure-name {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.62rem;
+    color: var(--dark-brown);
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+  .figure-role {
+    font-size: 0.58rem;
+    color: var(--ash);
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  /* ── MAP SECTION ── */
+  .map-section {
+    background: #1d1207;
+    padding: 1.2rem 3rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    border-top: 2px solid var(--mid-brown);
+  }
+  .map-svg-wrap {
+    flex-shrink: 0;
+  }
+  .map-legend {
+    flex: 1;
+  }
+  .map-legend h4 {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .legend-text {
+    font-size: 0.62rem;
+    color: var(--sepia);
+    line-height: 1.4;
+  }
+  .legend-text strong {
+    color: var(--cream);
+    font-family: 'Special Elite', cursive;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  .footer-band {
+    background: var(--dark-brown);
+    padding: 0.8rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 3px solid var(--rust);
+  }
+  .footer-band span {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.62rem;
+    color: var(--ash);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .footer-band .footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .footer-diamonds {
+    display: flex; gap: 4px;
+  }
+  .footer-diamonds span {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    display: block;
+    letter-spacing: 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .poster > * {
+    animation: fadeIn 0.6s ease both;
+  }
+  .poster > *:nth-child(1) { animation-delay: 0.05s; }
+  .poster > *:nth-child(2) { animation-delay: 0.15s; }
+  .poster > *:nth-child(3) { animation-delay: 0.25s; }
+  .poster > *:nth-child(4) { animation-delay: 0.35s; }
+  .poster > *:nth-child(5) { animation-delay: 0.45s; }
+  .poster > *:nth-child(6) { animation-delay: 0.55s; }
+  .poster > *:nth-child(7) { animation-delay: 0.65s; }
+  .poster > *:nth-child(8) { animation-delay: 0.75s; }
+  .poster > *:nth-child(9) { animation-delay: 0.85s; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER BAND -->
+  <div class="header-band">
+    <span>Historia Universal · Siglo XX</span>
+    <span class="year-range">1919 — 1938</span>
+    <span>Período de Entreguerras</span>
+  </div>
+
+  <!-- TITLE -->
+  <div class="title-section">
+    <div class="eyebrow">Veinte años de convulsión mundial</div>
+    <h1 class="main-title">
+      El Mundo<em>Entre Guerras</em>
+    </h1>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+    <p class="subtitle">Del Tratado de Versalles al umbral de la Segunda Guerra Mundial</p>
+  </div>
+
+  <!-- TIMELINE STRIP -->
+  <div class="timeline-strip">
+    <div class="timeline-node">
+      <div class="tnode-dot"></div>
+      <div class="tnode-year">1919</div>
+      <div class="tnode-label">Tratado de Versalles</div>
+    </div>
+    <div class="timeline-node">
+      <div class="tnode-dot"></div>
+      <div class="tnode-year">1922</div>
+      <div class="tnode-label">Marcha sobre Roma</div>
+    </div>
+    <div class="timeline-node">
+      <div class="tnode-dot"></div>
+      <div class="tnode-year">1929</div>
+      <div class="tnode-label">Gran Depresión</div>
+    </div>
+    <div class="timeline-node">
+      <div class="tnode-dot"></div>
+      <div class="tnode-year">1933</div>
+      <div class="tnode-label">Hitler al poder</div>
+    </div>
+    <div class="timeline-node">
+      <div class="tnode-dot"></div>
+      <div class="tnode-year">1936</div>
+      <div class="tnode-label">Guerra Civil Española</div>
+    </div>
+    <div class="timeline-node">
+      <div class="tnode-dot"></div>
+      <div class="tnode-year">1938</div>
+      <div class="tnode-label">Acuerdo de Múnich</div>
+    </div>
+  </div>
+
+  <!-- 3-COLUMN BODY -->
+  <div class="body-grid">
+
+    <!-- COLUMN 1: POLÍTICA -->
+    <div class="column">
+      <div class="col-header">
+        <span class="col-icon">⚖️</span>
+        <span class="col-title">Orden Político</span>
+      </div>
+      <div class="col-body">
+        <p>El Tratado de Versalles (1919) impuso duras condiciones a Alemania: pérdida de territorios, reducción del ejército y el pago de inmensas reparaciones de guerra. Esta humillación alimentó el resentimiento nacionalista.</p>
+        <p>La Sociedad de Naciones, creada para garantizar la paz colectiva, no logró frenar las ambiciones expansionistas de las potencias. La debilidad de las democracias liberales abrió paso a los totalitarismos.</p>
+        <div class="fact-box">
+          <div class="fact-label">Dato clave</div>
+          <p>Alemania perdió el 13% de su territorio y el 10% de su población con el Tratado de Versalles.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: ECONOMÍA -->
+    <div class="column">
+      <div class="col-header">
+        <span class="col-icon">📉</span>
+        <span class="col-title">Crisis Económica</span>
+      </div>
+      <div class="col-body">
+        <p>Los "Felices Años 20" en EE.UU. ocultaban una economía frágil. El <strong>Crack del 29</strong> derrumbó la bolsa de Wall Street y desencadenó la Gran Depresión mundial: desempleo masivo, quiebras bancarias y miseria generalizada.</p>
+        <p>La crisis económica debilitó a los gobiernos democráticos y fortaleció a los movimientos autoritarios que prometían orden, trabajo y grandeza nacional. El proteccionismo y el nacionalismo económico fragmentaron el comercio internacional.</p>
+        <div class="fact-box">
+          <div class="fact-label">Dato clave</div>
+          <p>En 1932, la tasa de desempleo en EE.UU. alcanzó el 25%; en Alemania superó el 30%.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3: TOTALITARISMOS -->
+    <div class="column">
+      <div class="col-header">
+        <span class="col-icon">✊</span>
+        <span class="col-title">Totalitarismos</span>
+      </div>
+      <div class="col-body">
+        <p>El fascismo italiano (Mussolini, 1922), el nazismo alemán (Hitler, 1933) y el estalinismo soviético definieron una nueva forma de gobernar basada en el partido único, el culto al líder y la supresión de libertades.</p>
+        <p>El nazismo combinó el racismo antisemita, el ultranacionalismo y el expansionismo territorial (<em>Lebensraum</em>). La política de apaciguamiento de las democracias ante estas amenazas allanó el camino hacia la guerra.</p>
+        <div class="fact-box">
+          <div class="fact-label">Dato clave</div>
+          <p>En 1936, Alemania, Italia y Japón formaron el Eje: alianza que desafiaría al orden internacional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE BAND -->
+  <div class="quote-band">
+    <blockquote>
+      Esta no es una paz. Es un armisticio por veinte años.
+    </blockquote>
+    <cite>— Mariscal Ferdinand Foch, sobre el Tratado de Versalles, 1919</cite>
+  </div>
+
+  <!-- FIGURES SECTION -->
+  <div class="figures-section">
+    <div class="section-heading">Figuras Históricas del Período</div>
+    <div class="figures-grid">
+      <div class="figure-card">
+        <div class="figure-initial">W</div>
+        <div class="figure-name">Woodrow Wilson</div>
+        <div class="figure-role">Pres. EE.UU.<br>14 Puntos para la paz</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-initial">M</div>
+        <div class="figure-name">Benito Mussolini</div>
+        <div class="figure-role">Il Duce<br>Fascismo italiano</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-initial">H</div>
+        <div class="figure-name">Adolf Hitler</div>
+        <div class="figure-role">Führer<br>III Reich alemán</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-initial">S</div>
+        <div class="figure-name">Iósif Stalin</div>
+        <div class="figure-role">URSS<br>Socialismo soviético</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-initial">K</div>
+        <div class="figure-name">John M. Keynes</div>
+        <div class="figure-role">Economista<br>Nueva política fiscal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP / CONSEQUENCES SECTION -->
+  <div class="map-section">
+    <div class="map-svg-wrap">
+      <!-- Simplified Europe SVG map -->
+      <svg width="200" height="160" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background -->
+        <rect width="200" height="160" fill="#1d1207"/>
+        <!-- Water -->
+        <ellipse cx="100" cy="80" rx="95" ry="72" fill="#0d1a2e" opacity="0.8"/>
+        <!-- Generic Europe landmass shapes -->
+        <path d="M40,30 L80,20 L130,18 L170,28 L175,55 L165,80 L155,100 L140,120 L110,140 L80,145 L55,130 L40,110 L30,80 L32,55 Z" fill="#2a1f10" stroke="#3d2b1a" stroke-width="0.8"/>
+        <!-- Highlighted regions -->
+        <!-- Germany -->
+        <path d="M95,45 L115,42 L125,55 L120,70 L105,72 L90,62 Z" fill="#8b2500" opacity="0.8" stroke="#d4a017" stroke-width="0.7"/>
+        <!-- Italy -->
+        <path d="M100,80 L115,78 L118,95 L112,115 L105,125 L98,115 L95,100 Z" fill="#5a1e00" opacity="0.7" stroke="#c8a96e" stroke-width="0.5"/>
+        <!-- USSR region -->
+        <path d="M130,30 L170,25 L175,50 L165,75 L145,70 L135,55 Z" fill="#1a3a1a" opacity="0.7" stroke="#4a7a4a" stroke-width="0.5"/>
+        <!-- France -->
+        <path d="M65,55 L90,50 L95,65 L88,80 L70,82 L58,70 Z" fill="#2a2a6a" opacity="0.5" stroke="#6a6aaa" stroke-width="0.5"/>
+        <!-- Labels -->
+        <text x="97" y="62" fill="#d4a017" font-size="5" font-family="serif" text-anchor="middle">ALE</text>
+        <text x="107" y="100" fill="#c8a96e" font-size="4.5" font-family="serif" text-anchor="middle">ITA</text>
+        <text x="152" y="50" fill="#4a7a4a" font-size="4.5" font-family="serif" text-anchor="middle">URSS</text>
+        <text x="76" y="68" fill="#8888cc" font-size="4.5" font-family="serif" text-anchor="middle">FRA</text>
+        <!-- Title -->
+        <text x="100" y="155" fill="#6b6054" font-size="5" font-family="serif" text-anchor="middle" letter-spacing="1">EUROPA 1919-1938</text>
+      </svg>
+    </div>
+    <div class="map-legend">
+      <h4>Tensiones Geopolíticas</h4>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#8b2500;"></div>
+        <div class="legend-text"><strong>Alemania Nazi</strong> — Expansión territorial: Renania (1936), Austria (1938), Sudetes (1938)</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#5a1e00;"></div>
+        <div class="legend-text"><strong>Italia Fascista</strong> — Etiopía (1935), España (1936), Albania (1939)</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#1a3a1a;"></div>
+        <div class="legend-text"><strong>URSS Soviética</strong> — Industrialización forzada; colectivización agraria</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#2a2a6a;"></div>
+        <div class="legend-text"><strong>Democracias Occidentales</strong> — Política de apaciguamiento ante el avance fascista</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#6b5030;"></div>
+        <div class="legend-text"><strong>España (1936)</strong> — Guerra Civil: ensayo de la confrontación mundial</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-band">
+    <span>Historia Universal</span>
+    <div class="footer-center">
+      <div class="footer-diamonds">
+        <span></span><span></span><span></span>
+      </div>
+      <span style="color:var(--sepia); font-size:0.55rem; letter-spacing:0.15em;">PAX PRECARIA · 1919–1938</span>
+    </div>
+    <span>Siglo XX · Período Moderno</span>
+  </div>
+
+</div>
+</body>
+</html>
